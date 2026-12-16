@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}ShiftShield | Reports{% endblock %}
+{% block heading %}Shift reports{% endblock %}
+{% block content %}
+<div class="split">
+<section class="panel form-panel"><div class="panel-head"><div><span class="eyebrow">NEW OBSERVATION</span><h3>Submit a shift report</h3></div><span class="icon-chip">＋</span></div>
+<form method="post" class="report-form">
+<label>Machine ID<input name="machine_id" placeholder="e.g. PRESS-01" required></label>
+<div class="two"><label>Shift<select name="shift" required><option value="">Select shift</option><option>Morning</option><option>Evening</option><option>Night</option></select></label><label>Operator name<input name="operator" placeholder="Your name" required></label></div>
+<label>Machine observation<textarea name="report" rows="6" placeholder="Describe what you observed. Example: unusual vibration and temperature rise near motor..." required></textarea></label>
+<p class="hint">Tip: Include symptoms, location and whether the issue was seen in a previous shift.</p>
+<button class="btn primary full">Analyse & save report →</button>
+</form></section>
+<section class="panel"><div class="panel-head"><div><span class="eyebrow">HANDOVER LOG</span><h3>Recent reports</h3></div><span class="count">{{ reports|length }} records</span></div>
+{% if reports %}<div class="report-list">{% for r in reports %}<a class="report-item" href="{{ url_for('report_detail', report_id=r.id) }}"><div class="report-top"><b>{{ r.machine_id }}</b><span class="pill {{ r.risk_level|lower }}">{{ r.risk_level }} · {{ r.risk_score }}</span></div><p>{{ r.report }}</p><small>{{ r.shift }} shift · {{ r.created_at }} · {{ r.status }}</small></a>{% endfor %}</div>{% else %}<div class="empty"><p>No reports recorded. Submit an observation or load demo data from Overview.</p></div>{% endif %}
+</section></div>
+{% endblock %}

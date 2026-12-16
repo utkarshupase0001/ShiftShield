@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}ShiftShield | Report detail{% endblock %}
+{% block heading %}Risk assessment{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('reports') }}">← Back to reports</a>
+<section class="detail-hero"><div><span class="eyebrow">MACHINE {{ item.machine_id }} / {{ item.shift.upper() }} SHIFT</span><h2>{{ item.risk_level }} priority assessment</h2><p>{{ item.report }}</p><small>Submitted by {{ item.operator }} · {{ item.created_at }}</small></div><div class="score {{ item.risk_level|lower }}"><strong>{{ item.risk_score }}</strong><span>HEURISTIC<br>RISK SCORE</span></div></section>
+<div class="split detail-grid">
+<section class="panel"><span class="eyebrow">SIGNALS IDENTIFIED</span><h3>Matched observations</h3><div class="tags">{% for t in terms %}<span>{{ t }}</span>{% else %}<span>No predefined signals matched</span>{% endfor %}</div><p class="hint">Signals are matched using a transparent local vocabulary. A recurring tag means a similar symptom appeared in an earlier report for this machine.</p></section>
+<section class="panel"><span class="eyebrow">SUGGESTED FOLLOW-UP</span><h3>Handover action checklist</h3><ol class="actions">{% for a in actions %}<li>{{ a }}</li>{% endfor %}</ol><p class="warning-note">This prototype does not replace site procedures, qualified inspections or emergency response.</p>
+{% if item.status != 'Resolved' %}<form method="post" action="{{ url_for('resolve_report', report_id=item.id) }}"><button class="btn primary full">Mark as resolved</button></form>{% else %}<span class="pill low">Resolved</span>{% endif %}</section>
+</div>
+{% endblock %}

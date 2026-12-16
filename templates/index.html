@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}ShiftShield | Overview{% endblock %}
+{% block heading %}Operations overview{% endblock %}
+{% block content %}
+<section class="welcome">
+  <div><span class="eyebrow">SHIFT HANDOVER INTELLIGENCE</span><h2>Small warning signs.<br><em>Smarter decisions.</em></h2><p>Connect machine observations across shifts, surface recurring symptoms and prioritise follow-up.</p>
+  <a class="btn primary" href="{{ url_for('reports') }}">＋ Submit shift report</a></div>
+  <div class="welcome-art"><div class="orbit"></div><div class="machine">⚙</div><div class="orbit-label label-a">PATTERN DETECTED</div><div class="orbit-label label-b">SHIFT CONNECTED</div></div>
+</section>
+<section class="stats">
+  <div class="stat"><span>Total reports</span><strong>{{ summary.total }}</strong><small>All recorded observations</small></div>
+  <div class="stat danger"><span>High priority open</span><strong>{{ summary.high }}</strong><small>Requires prompt review</small></div>
+  <div class="stat warning"><span>Medium priority open</span><strong>{{ summary.medium }}</strong><small>Needs follow-up</small></div>
+  <div class="stat"><span>Machines tracked</span><strong>{{ summary.machines }}</strong><small>Unique machine IDs</small></div>
+</section>
+<section class="panel">
+  <div class="panel-head"><div><span class="eyebrow">LATEST ACTIVITY</span><h3>Shift observations</h3></div><a href="{{ url_for('reports') }}">View all →</a></div>
+  {% if summary.latest %}
+  <div class="table-wrap"><table><thead><tr><th>Machine</th><th>Observation</th><th>Shift</th><th>Risk</th><th>Status</th></tr></thead><tbody>
+  {% for r in summary.latest %}<tr><td><b>{{ r.machine_id }}</b><small>{{ r.created_at }}</small></td><td>{{ r.report }}</td><td>{{ r.shift }}</td><td><span class="pill {{ r.risk_level|lower }}">{{ r.risk_level }} · {{ r.risk_score }}</span></td><td>{{ r.status }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty"><div>▤</div><h3>No shift reports yet</h3><p>Load sample reports to explore the prototype, or add your first observation.</p><form method="post" action="{{ url_for('seed') }}"><button class="btn primary">Load demo data</button></form></div>{% endif %}
+</section>
+<div class="bottom-actions"><form method="post" action="{{ url_for('seed') }}"><button class="btn secondary">＋ Load demo data</button></form><form method="post" action="{{ url_for('clear') }}" onsubmit="return confirm('Clear all reports?')"><button class="btn ghost">Clear prototype data</button></form></div>
+{% endblock %}

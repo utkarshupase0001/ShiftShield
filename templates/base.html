@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ShiftShield{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">⬡</span><div>Shift<span>Shield</span><small>INDUSTRIAL INTELLIGENCE</small></div></div>
+    <nav>
+      <a href="{{ url_for('index') }}">▦ &nbsp; Overview</a>
+      <a href="{{ url_for('reports') }}">▤ &nbsp; Shift Reports</a>
+    </nav>
+    <div class="side-note"><b>SHIFT SAFETY</b><p>Capture. Connect. Act.</p><small>Prototype v1.0</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">OPERATIONS / SAFETY INTELLIGENCE</span><h1>{% block heading %}Overview{% endblock %}</h1></div><div class="top-right"><span class="live-dot"></span> LOCAL DEMO</div></header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    <footer>ShiftShield prototype · Risk scores are heuristic decision support, not certified safety predictions.</footer>
+  </main>
+</body>
+</html>
