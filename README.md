@@ -136,10 +136,6 @@ The system is an experimental decision-support prototype, not a certified indust
 
 **Project:** ShiftShield
 
-**Team Members:**
-- Utkarsh Upase
-- Soham Patil
-
 ## 📌 Project Purpose
 
 Developed as a hackathon prototype to explore how software-based analysis can support better industrial communication, structured shift handovers, and machine-risk awareness.
